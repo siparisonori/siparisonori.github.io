@@ -10,7 +10,6 @@
       {{- $iso := partial "spettacoli/parse-date.html" (dict "raw" .date "title" $page.Title) -}}
       {{- if $iso -}}
         {{- $place := .venue | default "" -}}
-        {{- $archive := .pressArchive | default $page.Params.pressArchive | default slice -}}
         {{- $row := dict
           "date" $iso
           "displayDate" (partial "spettacoli/format-date.html" (dict "date" $iso))
@@ -18,7 +17,6 @@
           "place" $place
           "url" $page.RelPermalink
           "fallback" $fallback
-          "archive" $archive
           "sortKey" (printf "%s|%s|%s" $iso $page.Title $place)
         -}}
         {{- if ge $iso $today -}}
@@ -86,14 +84,6 @@
               </span>
               {{- with .place }}
                 <span class="agenda-place">{{ . }}</span>
-              {{- end }}
-              {{- with .archive }}
-                <span class="agenda-archive">
-                  {{- range $i, $a := . }}
-                    {{- if $i }} &middot; {{ end }}
-                    <a href="{{ $a.url }}">{{ $a.label }}</a>
-                  {{- end }}
-                </span>
               {{- end }}
             </li>
           {{- end }}

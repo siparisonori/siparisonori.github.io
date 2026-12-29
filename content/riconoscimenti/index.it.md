@@ -6,6 +6,7 @@ layout: "simple"
 
 Elenco dei premi e riconoscimenti ottenuti dall'associazione e dai suoi spettacoli.
 
-- Premio di esempio — Anno 2026 (voce segnaposto)
+- Nomination Premio Mecenate 'Miglior attore non protagonista': Pasquale De Martino, nel ruolo di Felice, per lo spettacolo "Tre pecore viziose" (2026)
+- Nomination Premio Colosseo 'Migliori costumi': Daniela Vitale, per lo spettacolo "Tre pecore viziose" (2026)
+- Nomination Premio Colosseo 'Miglior attore non protagonista': Bruno Arcangeletti, nel ruolo di Peppino, per lo spettacolo "Tre pecore viziose" (2026)
 
-{{< segnaposto "Inserire qui premi e riconoscimenti conseguiti." >}}

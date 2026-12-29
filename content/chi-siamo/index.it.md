@@ -6,7 +6,10 @@ layout: "simple"
 
 ## Storia
 
-{{< segnaposto "Breve storia dell'associazione da scrivere" >}}
+Sipari Sonori APS nasce dall'incontro di un gruppo di amici con la passione per il teatro e la musica dal vivo. Dopo aver organizzato numerosi spettacoli in collaborazione con altre associazioni culturali del territorio, il gruppo decide di costituire una propria associazione culturale senza scopo di lucro.
+Ecco che il 24 marzo 2026 nasce ufficialmente Sipari Sonori APS, con sede a Tivoli (RM), Italia.
+L'associazione si propone di promuovere la cultura teatrale e musicale, valorizzando il patrimonio storico e artistico del territorio attraverso spettacoli, rassegne e progetti educativi.
+Tra i progetti principali dell'assiciazione vi sono la Compagnia Teatrale "La Virgola" e la band "Caro Carosone".
 
 ## Missione e valori
 
@@ -19,7 +22,7 @@ Sipari Sonori è un’associazione culturale senza scopo di lucro che persegue f
 - **Vice Presidente:** Pasquale De Martino
 - **Direttore Artistico:** Giuseppe Sorvillo
 - **Segretario:** Daniela Vitale
-- **Cassiere:** Anna Maria Tirimagni
+- **Tesoriere:** Anna Maria Tirimagni
 
 ## Contatti
 

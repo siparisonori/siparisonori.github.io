@@ -1,0 +1,67 @@
+name: Hugo Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  TZ: Europe/Rome
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Lettura versione Hugo
+        id: hugo
+        run: |
+          VERSION="$(tr -d '[:space:]' < .hugo-version)"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Configurazione GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Installazione Hugo
+        run: |
+          VERSION="${{ steps.hugo.outputs.version }}"
+          TARBALL="hugo_extended_${VERSION}_linux-amd64.tar.gz"
+          curl -sSL -o "${TARBALL}" "https://github.com/gohugoio/hugo/releases/download/v${VERSION}/${TARBALL}"
+          tar -xzf "${TARBALL}" hugo
+          sudo mv hugo /usr/local/bin/hugo
+          hugo version
+
+      - name: Build
+        run: ./scripts/build.sh --base-url "${{ steps.pages.outputs.base_url }}/" --minify
+
+      - name: Upload artefatto Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy su GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

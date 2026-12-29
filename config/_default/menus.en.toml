@@ -1,0 +1,29 @@
+[[main]]
+  name = "Shows"
+  pageRef = "/spettacoli"
+  weight = 10
+
+[[main]]
+  name = "News"
+  pageRef = "/notizie"
+  weight = 20
+
+[[main]]
+  name = "About us"
+  url = "/chi-siamo/"
+  weight = 30
+
+[[main]]
+  name = "Press archive"
+  url = "/archivio-stampa/"
+  weight = 40
+
+[[main]]
+  name = "Awards"
+  url = "/premi/"
+  weight = 50
+
+[[main]]
+  name = "Join us"
+  url = "/unisciti-a-noi/"
+  weight = 60

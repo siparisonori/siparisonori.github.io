@@ -1,0 +1,7 @@
+{{ define "main" }}
+  {{ partial "home/hero.html" . }}
+  <hr class="home-divider" aria-hidden="true">
+  <section>
+    {{ partial "fallback/recent-articles.html" . }}
+  </section>
+{{ end }}

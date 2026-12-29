@@ -1,0 +1,11 @@
+locale = "en"
+label = "English"
+weight = 2
+title = "Sipari Sonori APS"
+
+[params]
+  displayName = "EN"
+  isoCode = "en"
+  rtl = false
+  dateFormat = "2 January 2006"
+  description = "Official website of the cultural association Sipari Sonori APS."

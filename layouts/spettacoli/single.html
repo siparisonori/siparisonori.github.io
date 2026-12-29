@@ -1,0 +1,113 @@
+{{ define "main" }}
+  {{- $p := . -}}
+  {{- if not .Params.title -}}
+    {{- warnf "spettacoli: titolo mancante nella scheda %q" .File.Path -}}
+  {{- end -}}
+  {{- $locandinaName := .Params.locandina -}}
+  {{- $locandina := false -}}
+  {{- if not $locandinaName -}}
+    {{- warnf "spettacoli: locandina mancante nella scheda %q" .Title -}}
+  {{- else -}}
+    {{- $locandina = .Resources.GetMatch $locandinaName -}}
+    {{- if not $locandina -}}
+      {{- warnf "spettacoli: locandina %q non trovata nella scheda %q" $locandinaName .Title -}}
+    {{- end -}}
+  {{- end -}}
+  <article class="max-w-full">
+    <header id="single_header" class="mt-5 max-w-prose">
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        {{ .Title | emojify }}
+      </h1>
+    </header>
+
+    <div class="spettacolo-header mt-6">
+      <div class="spettacolo-locandina">
+        {{- with $locandina }}
+          <img src="{{ .RelPermalink }}" alt="Locandina di {{ $p.Title }}">
+        {{- else }}
+          <div class="spettacolo-locandina-placeholder">{{ i18n "spettacoli.locandina_mancante" }}</div>
+        {{- end }}
+      </div>
+      <div class="prose dark:prose-invert max-w-prose">
+        <h2>{{ i18n "spettacoli.sinossi" }}</h2>
+        {{ .Content }}
+      </div>
+    </div>
+
+    {{- with .Params.cast }}
+      <section class="mt-8">
+        <h2 class="text-2xl font-bold">{{ i18n "spettacoli.cast" }}</h2>
+        <table class="cast-table">
+          <tbody>
+            {{- range . }}
+              <tr>
+                <th>{{ .ruolo }}</th>
+                <td>{{ delimit (.nomi | default slice) ", " }}</td>
+              </tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </section>
+    {{- end }}
+
+    {{- with .Params.repliche }}
+      <section class="mt-8">
+        <h2 class="text-2xl font-bold">{{ i18n "spettacoli.repliche" }}</h2>
+        <ul class="agenda-list">
+          {{- range . }}
+            {{- $iso := partial "spettacoli/parse-date.html" (dict "raw" .data "title" $p.Title) }}
+            <li class="agenda-item">
+              <span class="agenda-date">
+                {{- if $iso }}
+                  <time datetime="{{ $iso }}">{{ partial "spettacoli/format-date.html" (dict "date" $iso) }}</time>
+                {{- else }}
+                  <span>{{ .data }}</span>
+                {{- end }}
+              </span>
+              {{- with .luogo }}
+                <span class="agenda-place">{{ . }}</span>
+              {{- end }}
+              {{- with .links }}
+                <span class="agenda-links">
+                  {{- range $i, $l := . }}
+                    {{- if $i }} &middot; {{ end }}
+                    <a href="{{ $l.url }}">{{ $l.testo }}</a>
+                  {{- end }}
+                </span>
+              {{- end }}
+            </li>
+          {{- end }}
+        </ul>
+      </section>
+    {{- end }}
+
+    {{- with .Params.youtube }}
+      <section class="mt-8">
+        <h2 class="text-2xl font-bold">{{ i18n "spettacoli.youtube" }}</h2>
+        <p><a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></p>
+      </section>
+    {{- end }}
+
+    {{- with .Params.premi }}
+      <section class="mt-8">
+        <h2 class="text-2xl font-bold">{{ i18n "spettacoli.premi" }}</h2>
+        <ul>
+          {{- range . }}
+            <li>{{ .titolo }}{{ with .anno }} ({{ . }}){{ end }}</li>
+          {{- end }}
+        </ul>
+      </section>
+    {{- end }}
+
+    {{- with .Params.archivioStampa }}
+      <section class="mt-8">
+        <h2 class="text-2xl font-bold">{{ i18n "spettacoli.archivio_stampa" }}</h2>
+        <p><a href="{{ . }}">{{ i18n "spettacoli.archivio_stampa" }}</a></p>
+      </section>
+    {{- end }}
+
+    <p class="mt-10">
+      <a href="{{ "/spettacoli/" | relLangURL }}">{{ i18n "spettacoli.torna_agenda" }}</a>
+    </p>
+  </article>
+{{ end }}

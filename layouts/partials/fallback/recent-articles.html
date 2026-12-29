@@ -1,0 +1,34 @@
+{{- $items := partial "fallback/pages.html" (dict "section" "notizie" "lang" site.Language.Lang) -}}
+{{- $limit := site.Params.homepage.showRecentItems | default 5 -}}
+{{- $items = first $limit $items -}}
+{{- if site.Params.homepage.showRecent | default false -}}
+  <h2 class="mt-8 text-2xl font-extrabold mb-10">{{ i18n "home.ultime_notizie" }}</h2>
+  {{- if gt (len $items) 0 }}
+    <section class="space-y-10 w-full">
+      {{- range $items }}
+        {{ partial "fallback/article-link.html" . }}
+      {{- end }}
+    </section>
+  {{- else }}
+    <p class="text-neutral-500 dark:text-neutral-400">{{ i18n "notizie.nessuna" }}</p>
+  {{- end }}
+  {{- if site.Params.homepage.showMoreLink | default false }}
+    <div class="mt-10 flex justify-center">
+      <a href="{{ "/notizie/" | relLangURL }}">
+        <button
+          class="bg-transparent hover:text-primary-500 prose dark:prose-invert font-semibold py-2 px-4 border border-primary-500 hover:border-transparent rounded">
+          {{ i18n "home.tutte_notizie" }}
+        </button>
+      </a>
+    </div>
+  {{- end }}
+{{- else }}
+  <div class="mt-10 flex justify-center">
+    <a href="{{ "/notizie/" | relLangURL }}">
+      <button
+        class="bg-transparent hover:text-primary-500 prose dark:prose-invert font-semibold py-2 px-4 border border-primary-500 hover:border-transparent rounded">
+        {{ i18n "home.tutte_notizie" }}
+      </button>
+    </a>
+  </div>
+{{- end -}}

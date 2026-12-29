@@ -1,0 +1,13 @@
+locale = "it"
+label = "Italiano"
+weight = 1
+title = "Sipari Sonori APS"
+
+[params]
+  displayName = "IT"
+  isoCode = "it"
+  rtl = false
+  dateFormat = "2 January 2006"
+  description = "Sito ufficiale dell'associazione culturale Sipari Sonori APS."
+
+

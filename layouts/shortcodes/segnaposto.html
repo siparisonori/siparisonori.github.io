@@ -1,0 +1,5 @@
+{{- $text := .Get 0 | default (i18n "segnaposto.default" | default "Contenuto da completare") -}}
+<div class="segnaposto" role="note">
+  <span class="segnaposto-label">{{ i18n "segnaposto.label" | default "Segnaposto" }}</span>
+  <span class="segnaposto-text">{{ $text }}</span>
+</div>

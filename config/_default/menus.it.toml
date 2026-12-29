@@ -1,0 +1,29 @@
+[[main]]
+  name = "Spettacoli"
+  pageRef = "/spettacoli"
+  weight = 10
+
+[[main]]
+  name = "Notizie"
+  pageRef = "/notizie"
+  weight = 20
+
+[[main]]
+  name = "Chi siamo"
+  pageRef = "/chi-siamo"
+  weight = 30
+
+[[main]]
+  name = "Archivio stampa"
+  pageRef = "/archivio-stampa"
+  weight = 40
+
+[[main]]
+  name = "Premi"
+  pageRef = "/premi"
+  weight = 50
+
+[[main]]
+  name = "Unisciti a noi"
+  pageRef = "/unisciti-a-noi"
+  weight = 60

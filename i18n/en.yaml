@@ -1,0 +1,33 @@
+segnaposto:
+  label: "Placeholder"
+  default: "Content to be completed"
+
+home:
+  ultime_notizie: "Latest news"
+  tutte_notizie: "All news"
+  seguici: "Follow us"
+
+notizie:
+  nessuna: "No news published"
+
+spettacoli:
+  in_programma: "Upcoming"
+  passati: "Past"
+  nessuno_in_programma: "No upcoming shows"
+  nessuno_passati: "No past shows"
+  sinossi: "Synopsis"
+  cast: "Cast"
+  ruolo: "Role"
+  nomi: "Performers"
+  repliche: "Performance dates"
+  data: "Date"
+  luogo: "Venue"
+  links: "Links"
+  youtube: "YouTube recording"
+  archivio_stampa: "Press archive"
+  premi: "Awards and recognitions"
+  locandina_mancante: "Poster not available"
+  torna_agenda: "Back to the shows calendar"
+
+fallback:
+  badge: "IT"

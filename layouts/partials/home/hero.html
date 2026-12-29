@@ -1,0 +1,27 @@
+{{- $logo := resources.Get site.Params.logo -}}
+<section class="home-hero">
+  <h1 class="sr-only">{{ site.Title }}</h1>
+  {{- with $logo }}
+    <img class="home-logo" src="{{ .RelPermalink }}" alt="{{ site.Title }}" loading="eager" fetchpriority="high">
+  {{- end }}
+  {{- with .Content }}
+    <div class="home-description">{{ . }}</div>
+  {{- end }}
+  {{- with site.Params.social }}
+    <nav class="home-social" aria-label="{{ i18n "home.seguici" }}">
+      {{- range . }}
+        {{- $isEmail := strings.HasPrefix .url "mailto:" }}
+        <a
+          href="{{ .url | safeURL }}"
+          aria-label="{{ .name }}"
+          title="{{ .name }}"
+          {{- if not $isEmail }}
+            target="_blank"
+            rel="me noopener noreferrer"
+          {{- end }}>
+          {{- partial "icon.html" .icon -}}
+        </a>
+      {{- end }}
+    </nav>
+  {{- end }}
+</section>

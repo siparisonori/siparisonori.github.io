@@ -1,0 +1,14 @@
+{{- $raw := .raw | default "" -}}
+{{- $title := .title | default "" -}}
+{{- $s := trim (string $raw) " " -}}
+{{- $iso := "" -}}
+{{- if findRE `^\d{4}-\d{2}-\d{2}$` $s -}}
+  {{- $res := try (time.AsTime $s) -}}
+  {{- if not $res.Err -}}
+    {{- $iso = $res.Value.Format "2006-01-02" -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $iso -}}
+  {{- warnf "spettacoli: data replica non valida %q nello spettacolo %q" $raw $title -}}
+{{- end -}}
+{{- return $iso -}}

@@ -1,0 +1,4 @@
+{{- $page := .page -}}
+{{- $fallback := .fallback | default false -}}
+{{- $page.Store.Set "fallbackCard" $fallback -}}
+{{- partial "article-link/simple.html" $page -}}

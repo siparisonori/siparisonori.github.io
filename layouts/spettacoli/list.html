@@ -1,0 +1,103 @@
+{{ define "main" }}
+  {{- $items := partial "fallback/pages.html" (dict "section" "spettacoli" "lang" site.Language.Lang) -}}
+  {{- $today := now.Format "2006-01-02" -}}
+  {{- $future := slice -}}
+  {{- $past := slice -}}
+  {{- range $items -}}
+    {{- $page := .page -}}
+    {{- $fallback := .fallback -}}
+    {{- range $page.Params.repliche -}}
+      {{- $iso := partial "spettacoli/parse-date.html" (dict "raw" .data "title" $page.Title) -}}
+      {{- if $iso -}}
+        {{- $place := .luogo | default "" -}}
+        {{- $archive := .archivioStampa | default $page.Params.archivioStampa | default "" -}}
+        {{- $row := dict
+          "date" $iso
+          "displayDate" (partial "spettacoli/format-date.html" (dict "date" $iso))
+          "title" $page.Title
+          "place" $place
+          "url" $page.RelPermalink
+          "fallback" $fallback
+          "archive" $archive
+          "sortKey" (printf "%s|%s|%s" $iso $page.Title $place)
+        -}}
+        {{- if ge $iso $today -}}
+          {{- $future = $future | append $row -}}
+        {{- else -}}
+          {{- $past = $past | append $row -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $future = sort $future "sortKey" "asc" -}}
+  {{- $past = sort $past "sortKey" "desc" -}}
+  <article class="max-w-full">
+    <header>
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        {{ .Title | emojify }}
+      </h1>
+    </header>
+    {{- with .Content }}
+      <section class="max-w-full mt-4 prose dark:prose-invert">
+        {{ . }}
+      </section>
+    {{- end }}
+
+    <section id="in-programma" class="agenda-section">
+      <h2 class="text-2xl font-bold">{{ i18n "spettacoli.in_programma" }}</h2>
+      {{- if gt (len $future) 0 }}
+        <ul class="agenda-list">
+          {{- range $future }}
+            <li class="agenda-item" data-date="{{ .date }}">
+              <span class="agenda-date">
+                <time datetime="{{ .date }}">{{ .displayDate }}</time>
+              </span>
+              <span class="agenda-title">
+                <a href="{{ .url }}">{{ .title }}</a>
+                {{- if .fallback }}
+                  <span class="fallback-badge">{{ i18n "fallback.badge" }}</span>
+                {{- end }}
+              </span>
+              {{- with .place }}
+                <span class="agenda-place">{{ . }}</span>
+              {{- end }}
+            </li>
+          {{- end }}
+        </ul>
+      {{- else }}
+        <p>{{ i18n "spettacoli.nessuno_in_programma" }}</p>
+      {{- end }}
+    </section>
+
+    <section id="passati" class="agenda-section">
+      <h2 class="text-2xl font-bold">{{ i18n "spettacoli.passati" }}</h2>
+      {{- if gt (len $past) 0 }}
+        <ul class="agenda-list">
+          {{- range $past }}
+            <li class="agenda-item" data-date="{{ .date }}">
+              <span class="agenda-date">
+                <time datetime="{{ .date }}">{{ .displayDate }}</time>
+              </span>
+              <span class="agenda-title">
+                <a href="{{ .url }}">{{ .title }}</a>
+                {{- if .fallback }}
+                  <span class="fallback-badge">{{ i18n "fallback.badge" }}</span>
+                {{- end }}
+              </span>
+              {{- with .place }}
+                <span class="agenda-place">{{ . }}</span>
+              {{- end }}
+              {{- with .archive }}
+                <span class="agenda-archive">
+                  <a href="{{ . }}">{{ i18n "spettacoli.archivio_stampa" }}</a>
+                </span>
+              {{- end }}
+            </li>
+          {{- end }}
+        </ul>
+      {{- else }}
+        <p>{{ i18n "spettacoli.nessuno_passati" }}</p>
+      {{- end }}
+    </section>
+  </article>
+{{ end }}

@@ -1,0 +1,33 @@
+segnaposto:
+  label: "Segnaposto"
+  default: "Contenuto da completare"
+
+home:
+  ultime_notizie: "Ultime notizie"
+  tutte_notizie: "Tutte le notizie"
+  seguici: "Seguici"
+
+notizie:
+  nessuna: "Nessuna notizia pubblicata"
+
+spettacoli:
+  in_programma: "In programma"
+  passati: "Passati"
+  nessuno_in_programma: "Nessuno spettacolo in programma"
+  nessuno_passati: "Nessuno spettacolo passato"
+  sinossi: "Sinossi"
+  cast: "Cast"
+  ruolo: "Ruolo"
+  nomi: "Interpreti"
+  repliche: "Repliche"
+  data: "Data"
+  luogo: "Luogo"
+  links: "Link"
+  youtube: "Ripresa su YouTube"
+  archivio_stampa: "Archivio stampa"
+  premi: "Premi e riconoscimenti"
+  locandina_mancante: "Locandina non disponibile"
+  torna_agenda: "Torna all'agenda degli spettacoli"
+
+fallback:
+  badge: "IT"

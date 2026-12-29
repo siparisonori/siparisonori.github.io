@@ -1,0 +1,35 @@
+{{- /*
+  Helper di fallback per i contenuti.
+  Input: dict con
+    - section: nome della sezione (es. "notizie", "spettacoli")
+    - lang: codice della lingua corrente (default: lingua del sito corrente)
+    - defaultLang: lingua predefinita (default: "it")
+  Restituisce una slice di dict { "page": pagina, "fallback": bool }.
+  Per ogni pagina della lingua predefinita usa la traduzione nella lingua
+  corrente se esiste, altrimenti la pagina italiana marcata come fallback.
+*/ -}}
+{{- $section := .section -}}
+{{- $lang := .lang | default site.Language.Lang -}}
+{{- $defaultLang := .defaultLang | default "it" -}}
+{{- $defaultSite := site -}}
+{{- range hugo.Sites -}}
+  {{- if eq .Language.Lang $defaultLang -}}
+    {{- $defaultSite = . -}}
+  {{- end -}}
+{{- end -}}
+{{- $items := slice -}}
+{{- $pages := where $defaultSite.RegularPages "Section" $section -}}
+{{- range $pages.ByDate.Reverse -}}
+  {{- $translation := false -}}
+  {{- range .Translations -}}
+    {{- if eq .Language.Lang $lang -}}
+      {{- $translation = . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $translation -}}
+    {{- $items = $items | append (dict "page" $translation "fallback" false) -}}
+  {{- else -}}
+    {{- $items = $items | append (dict "page" . "fallback" (ne $lang $defaultLang)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $items -}}

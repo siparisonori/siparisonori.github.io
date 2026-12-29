@@ -1,0 +1,22 @@
+baseURL = "https://siparisonori.org/"
+title = "Sipari Sonori APS"
+theme = "blowfish"
+
+defaultContentLanguage = "it"
+defaultContentLanguageInSubdir = false
+timeZone = "Europe/Rome"
+
+enableRobotsTXT = true
+summaryLength = 0
+enableEmoji = true
+
+buildDrafts = false
+buildFuture = false
+
+mainSections = ["notizie"]
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]

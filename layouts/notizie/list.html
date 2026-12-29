@@ -1,0 +1,33 @@
+{{ define "main" }}
+  {{- $items := partial "fallback/pages.html" (dict "section" "notizie" "lang" site.Language.Lang) -}}
+  {{- $pages := slice -}}
+  {{- range $items -}}
+    {{- $pages = $pages | append .page -}}
+  {{- end -}}
+  {{- $paginator := .Paginate $pages -}}
+  <article class="max-w-full">
+    <header>
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        {{ .Title | emojify }}
+      </h1>
+    </header>
+    {{- with .Content }}
+      <section class="prose dark:prose-invert mb-10">
+        {{ . }}
+      </section>
+    {{- end }}
+    {{- if gt (len $pages) 0 }}
+      <section class="space-y-10 w-full">
+        {{- range $paginator.Pages }}
+          {{- $fallback := ne .Language.Lang site.Language.Lang -}}
+          {{ partial "fallback/article-link.html" (dict "page" . "fallback" $fallback) }}
+        {{- end }}
+      </section>
+      {{ partial "pagination.html" . }}
+    {{- else }}
+      <section class="mt-10 prose dark:prose-invert">
+        <p class="py-8 border-t"><em>{{ i18n "notizie.nessuna" }}</em></p>
+      </section>
+    {{- end }}
+  </article>
+{{ end }}

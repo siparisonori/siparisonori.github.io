@@ -10,7 +10,8 @@ layout: "simple"
 
 ## Missione e valori
 
-{{< segnaposto "Missione e valori dell'associazione da scrivere" >}}
+Sipari Sonori è un’associazione culturale senza scopo di lucro che persegue finalità civiche, solidaristiche e di utilità sociale attraverso la recitazione, il teatro e la musica dal vivo. Tuteliamo e valorizziamo il patrimonio storico, artistico, linguistico e il paesaggio del territorio con rassegne, progetti di educazione permanente e iniziative di riqualificazione di spazi anche come case museo. Operiamo secondo principi di democraticità, inclusione, trasparenza e legalità, guidati dall’impegno gratuito dei volontari e senza distribuzione di utili: ogni risorsa è interamente dedicata alla comunità e agli scopi statutari.
+
 
 ## Direttivo
 

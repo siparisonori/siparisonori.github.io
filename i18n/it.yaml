@@ -17,6 +17,8 @@ spettacoli:
   nessuno_passati: "Nessuno spettacolo passato"
   sinossi: "Sinossi"
   cast: "Cast"
+  performers: "Interpreti"
+  management: "Regia e produzione"
   ruolo: "Ruolo"
   nomi: "Interpreti"
   repliche: "Repliche"

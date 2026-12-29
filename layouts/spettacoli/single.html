@@ -3,14 +3,14 @@
   {{- if not .Params.title -}}
     {{- warnf "spettacoli: titolo mancante nella scheda %q" .File.Path -}}
   {{- end -}}
-  {{- $locandinaName := .Params.locandina -}}
-  {{- $locandina := false -}}
-  {{- if not $locandinaName -}}
+  {{- $posterName := .Params.poster -}}
+  {{- $poster := false -}}
+  {{- if not $posterName -}}
     {{- warnf "spettacoli: locandina mancante nella scheda %q" .Title -}}
   {{- else -}}
-    {{- $locandina = .Resources.GetMatch $locandinaName -}}
-    {{- if not $locandina -}}
-      {{- warnf "spettacoli: locandina %q non trovata nella scheda %q" $locandinaName .Title -}}
+    {{- $poster = .Resources.GetMatch $posterName -}}
+    {{- if not $poster -}}
+      {{- warnf "spettacoli: locandina %q non trovata nella scheda %q" $posterName .Title -}}
     {{- end -}}
   {{- end -}}
   <article class="max-w-full">
@@ -22,7 +22,7 @@
 
     <div class="spettacolo-header mt-6">
       <div class="spettacolo-locandina">
-        {{- with $locandina }}
+        {{- with $poster }}
           <img src="{{ .RelPermalink }}" alt="Locandina di {{ $p.Title }}">
         {{- else }}
           <div class="spettacolo-locandina-placeholder">{{ i18n "spettacoli.locandina_mancante" }}</div>
@@ -34,44 +34,36 @@
       </div>
     </div>
 
-    {{- with .Params.cast }}
-      <section class="mt-8">
-        <h2 class="text-2xl font-bold">{{ i18n "spettacoli.cast" }}</h2>
-        <table class="cast-table">
-          <tbody>
-            {{- range . }}
-              <tr>
-                <th>{{ .ruolo }}</th>
-                <td>{{ delimit (.nomi | default slice) ", " }}</td>
-              </tr>
-            {{- end }}
-          </tbody>
-        </table>
-      </section>
+    {{- with .Params.performers }}
+      {{- partial "spettacoli/cast-group.html" (dict "items" . "heading" (i18n "spettacoli.performers")) }}
     {{- end }}
 
-    {{- with .Params.repliche }}
+    {{- with .Params.management }}
+      {{- partial "spettacoli/cast-group.html" (dict "items" . "heading" (i18n "spettacoli.management")) }}
+    {{- end }}
+
+    {{- with .Params.performances }}
       <section class="mt-8">
         <h2 class="text-2xl font-bold">{{ i18n "spettacoli.repliche" }}</h2>
         <ul class="agenda-list">
           {{- range . }}
-            {{- $iso := partial "spettacoli/parse-date.html" (dict "raw" .data "title" $p.Title) }}
+            {{- $iso := partial "spettacoli/parse-date.html" (dict "raw" .date "title" $p.Title) }}
             <li class="agenda-item">
               <span class="agenda-date">
                 {{- if $iso }}
                   <time datetime="{{ $iso }}">{{ partial "spettacoli/format-date.html" (dict "date" $iso) }}</time>
                 {{- else }}
-                  <span>{{ .data }}</span>
+                  <span>{{ .date }}</span>
                 {{- end }}
               </span>
-              {{- with .luogo }}
+              {{- with .venue }}
                 <span class="agenda-place">{{ . }}</span>
               {{- end }}
               {{- with .links }}
                 <span class="agenda-links">
                   {{- range $i, $l := . }}
                     {{- if $i }} &middot; {{ end }}
-                    <a href="{{ $l.url }}">{{ $l.testo }}</a>
+                    <a href="{{ $l.url }}">{{ $l.label }}</a>
                   {{- end }}
                 </span>
               {{- end }}
@@ -88,21 +80,25 @@
       </section>
     {{- end }}
 
-    {{- with .Params.premi }}
+    {{- with .Params.recognitions }}
       <section class="mt-8">
         <h2 class="text-2xl font-bold">{{ i18n "spettacoli.premi" }}</h2>
         <ul>
           {{- range . }}
-            <li>{{ .titolo }}{{ with .anno }} ({{ . }}){{ end }}</li>
+            <li>{{ .title }}{{ with .year }} ({{ . }}){{ end }}</li>
           {{- end }}
         </ul>
       </section>
     {{- end }}
 
-    {{- with .Params.archivioStampa }}
+    {{- with .Params.pressArchive }}
       <section class="mt-8">
         <h2 class="text-2xl font-bold">{{ i18n "spettacoli.archivio_stampa" }}</h2>
-        <p><a href="{{ . }}">{{ i18n "spettacoli.archivio_stampa" }}</a></p>
+        <ul>
+          {{- range . }}
+            <li><a href="{{ .url }}">{{ .label }}</a></li>
+          {{- end }}
+        </ul>
       </section>
     {{- end }}
 

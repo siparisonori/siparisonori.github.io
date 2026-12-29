@@ -19,8 +19,8 @@
   weight = 40
 
 [[main]]
-  name = "Awards"
-  url = "/premi/"
+  name = "Recognitions"
+  url = "/riconoscimenti/"
   weight = 50
 
 [[main]]

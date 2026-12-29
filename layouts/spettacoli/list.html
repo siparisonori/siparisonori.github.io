@@ -6,11 +6,11 @@
   {{- range $items -}}
     {{- $page := .page -}}
     {{- $fallback := .fallback -}}
-    {{- range $page.Params.repliche -}}
-      {{- $iso := partial "spettacoli/parse-date.html" (dict "raw" .data "title" $page.Title) -}}
+    {{- range $page.Params.performances -}}
+      {{- $iso := partial "spettacoli/parse-date.html" (dict "raw" .date "title" $page.Title) -}}
       {{- if $iso -}}
-        {{- $place := .luogo | default "" -}}
-        {{- $archive := .archivioStampa | default $page.Params.archivioStampa | default "" -}}
+        {{- $place := .venue | default "" -}}
+        {{- $archive := .pressArchive | default $page.Params.pressArchive | default slice -}}
         {{- $row := dict
           "date" $iso
           "displayDate" (partial "spettacoli/format-date.html" (dict "date" $iso))
@@ -89,7 +89,10 @@
               {{- end }}
               {{- with .archive }}
                 <span class="agenda-archive">
-                  <a href="{{ . }}">{{ i18n "spettacoli.archivio_stampa" }}</a>
+                  {{- range $i, $a := . }}
+                    {{- if $i }} &middot; {{ end }}
+                    <a href="{{ $a.url }}">{{ $a.label }}</a>
+                  {{- end }}
                 </span>
               {{- end }}
             </li>

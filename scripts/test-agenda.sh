@@ -23,14 +23,19 @@ cat > "$TEST_DIR/index.it.md" <<'EOF'
 ---
 title: "Spettacolo Test Agenda"
 date: 2026-01-01
-locandina: "locandina.svg"
-cast:
-  - ruolo: "Protagonista"
-    nomi:
+poster: "locandina.svg"
+performers:
+  - role: "Protagonista"
+    names:
       - "Interprete Test"
-repliche:
-  - data: "2030-06-15"
-    luogo: "Teatro Test"
+performances:
+  - date: "2030-06-15"
+    venue: "Teatro Test"
+pressArchive:
+  - label: "Recensione uno"
+    url: "https://example.com/recensione-uno"
+  - label: "Recensione due"
+    url: "https://example.com/recensione-due"
 ---
 
 Scheda di prova per il test dell'agenda.

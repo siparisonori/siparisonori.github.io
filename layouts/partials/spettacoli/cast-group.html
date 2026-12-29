@@ -1,0 +1,15 @@
+{{- with .items }}
+  <section class="mt-8">
+    <h2 class="text-2xl font-bold">{{ $.heading }}</h2>
+    <table class="cast-table">
+      <tbody>
+        {{- range . }}
+          <tr>
+            <th>{{ .role }}</th>
+            <td>{{ delimit (.names | default slice) ", " }}</td>
+          </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </section>
+{{- end }}

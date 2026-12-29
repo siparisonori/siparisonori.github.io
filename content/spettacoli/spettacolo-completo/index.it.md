@@ -1,31 +1,33 @@
 ---
 title: "Spettacolo completo di esempio"
 date: 2026-10-01
-locandina: "locandina.jpg"
-cast:
-  - ruolo: "Protagonista"
-    nomi:
+poster: "locandina.jpg"
+performers:
+  - role: "Protagonista"
+    names:
       - "Nome Cognome (esempio)"
-  - ruolo: "Compagnia"
-    nomi:
+  - role: "Compagnia"
+    names:
       - "Interprete Uno (esempio)"
       - "Interprete Due (esempio)"
-repliche:
-  - data: "2026-11-10"
-    luogo: "Teatro di esempio"
+performances:
+  - date: "2026-11-10"
+    venue: "Teatro di esempio"
     links:
-      - testo: "Recensione di esempio"
+      - label: "Recensione di esempio"
         url: "https://example.com/recensione-esempio"
-  - data: "2027-03-15"
-    luogo: "Teatro di esempio"
+  - date: "2027-03-15"
+    venue: "Teatro di esempio"
     links:
-      - testo: "Biglietti (esempio)"
+      - label: "Biglietti (esempio)"
         url: "https://example.com/biglietti-esempio"
 youtube: "https://www.youtube.com/@siparisonori"
-archivioStampa: "/archivio-stampa/"
-premi:
-  - titolo: "Premio di esempio"
-    anno: 2026
+pressArchive:
+  - label: "Archivio stampa"
+    url: "/archivio-stampa/"
+recognitions:
+  - title: "Premio di esempio"
+    year: 2026
 ---
 
 Sinossi di esempio dello spettacolo completo, con cast, repliche passate e future, ripresa video, link all'archivio stampa e premi.

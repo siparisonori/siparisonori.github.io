@@ -17,6 +17,8 @@ spettacoli:
   nessuno_passati: "No past shows"
   sinossi: "Synopsis"
   cast: "Cast"
+  performers: "Performers"
+  management: "Creative team"
   ruolo: "Role"
   nomi: "Performers"
   repliche: "Performance dates"

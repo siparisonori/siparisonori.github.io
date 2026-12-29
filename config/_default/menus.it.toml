@@ -19,8 +19,8 @@
   weight = 40
 
 [[main]]
-  name = "Premi"
-  pageRef = "/premi"
+  name = "Riconoscimenti"
+  pageRef = "/riconoscimenti"
   weight = 50
 
 [[main]]

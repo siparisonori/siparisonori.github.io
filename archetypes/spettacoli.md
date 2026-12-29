@@ -2,20 +2,31 @@
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 date: {{ .Date }}
 draft: true
-locandina: ""
-cast:
-  - ruolo: ""
-    nomi:
+poster: ""
+performers:
+  - role: ""
+    names:
       - ""
-repliche:
-  - data: ""
-    luogo: ""
-    links: []
+management:
+  - role: ""
+    names:
+      - ""
+performances:
+  - date: ""
+    venue: ""
+    links:
+      - label: ""
+        url: ""
+    pressArchive:
+      - label: ""
+        url: ""
 youtube: ""
-archivioStampa: ""
-premi:
-  - titolo: ""
-    anno: 2026
+pressArchive:
+  - label: ""
+    url: ""
+recognitions:
+  - title: ""
+    year: 2026
 ---
 
 Sinossi dello spettacolo.

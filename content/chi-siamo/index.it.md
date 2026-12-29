@@ -30,6 +30,5 @@ layout: "simple"
 
 ## Statuto
 
-[Scarica lo statuto dell'associazione (PDF)](statuto.pdf)
+[Scarica lo statuto dell'associazione (PDF)](sipari-sonori-aps-statuto.pdf)
 
-{{< segnaposto "Il PDF dello statuto è un segnaposto: sostituire il file content/chi-siamo/statuto.pdf con lo statuto definitivo." >}}

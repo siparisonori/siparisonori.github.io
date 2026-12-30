@@ -39,10 +39,10 @@ body > header::after {
   padding: 1.5rem 0 0.5rem;
 }
 
-.home-logo {
+.home-hero-image {
   display: block;
   width: 100%;
-  max-width: 360px;
+  max-width: 46rem;
   height: auto;
   margin: 0 auto 1.5rem;
 }

@@ -1,8 +1,8 @@
-{{- $logo := resources.Get site.Params.logo -}}
+{{- $heroImage := resources.Get (site.Params.homeLogo | default site.Params.logo) -}}
 <section class="home-hero">
   <h1 class="sr-only">{{ site.Title }}</h1>
-  {{- with $logo }}
-    <img class="home-logo" src="{{ .RelPermalink }}" alt="{{ site.Title }}" loading="eager" fetchpriority="high">
+  {{- with $heroImage }}
+    <img class="home-hero-image" src="{{ .RelPermalink }}" alt="{{ site.Title }}" loading="eager" fetchpriority="high">
   {{- end }}
   {{- with .Content }}
     <div class="home-description">{{ . }}</div>

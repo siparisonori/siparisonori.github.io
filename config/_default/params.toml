@@ -6,6 +6,7 @@ enableSearch = false
 enableCodeCopy = false
 
 logo = "images/logo.svg"
+homeLogo = "images/hero.jpeg"
 disableTextInHeader = true
 defaultSocialImage = "images/social.png"
 
